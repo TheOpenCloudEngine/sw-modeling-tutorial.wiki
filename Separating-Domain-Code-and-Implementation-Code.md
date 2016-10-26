@@ -2,7 +2,21 @@
 
 
 ```
-
+@ServiceMethod(callByContent=true)
+public VehiclesTab startMyQoute() throws org.orm.PersistentException {
+    PersistentTransaction t = autoinsurance.MetaworksapptemplatePersistentManager.instance().getSession().beginTransaction();
+    try {
+        getPolicyholder().save();
+        VehiclesTab vehiclesTab = new VehiclesTab();
+        vehiclesTab.setPolicyholder(getPolicyholder());
+        t.commit();
+        return vehiclesTab;
+    }
+    catch (Exception e) {
+        t.rollback();
+        throw new PersistenceException("고객정보입력시 오류", e);
+    }
+}
 ```
 ## Way 1
 Separation by abstract class
@@ -34,29 +48,17 @@ public abstract class TransactionalBlock {
 ```
 business code will be changed like follows:
 ```
-	public void createTestData() throws Exception {
-
-        new TransactionalBlock(){
-            @Override
-            public void logic() throws Exception{
-                Customer customer = new Customer();
-                customer.setFirstName("jjy");
-
-                Vehicle vehicle = new Vehicle();
-                vehicle.setVid("a");
-
-                Set<Vehicle> vehicles = new HashSet<Vehicle>();
-                vehicles.add(vehicle);
-                vehicle.setOwner(customer);
-
-                customer.setVehicles(vehicles);
-
-                AutoinsurancePersistentManager.instance().getSession().save(customer);
-            }
-        }.run();
-		
-	}
-	
+@ServiceMethod(callByContent=true)
+public VehiclesTab startMyQoute() throws org.orm.PersistentException {
+    new TransactionalBlock(){
+       @Override
+        public void logic() throws Exception{
+            getPolicyholder().save();
+            VehiclesTab vehiclesTab = new VehiclesTab();
+            vehiclesTab.setPolicyholder(getPolicyholder());
+        }
+    }.run();
+}
 ```
 
 ## Way 2: Using AOP
