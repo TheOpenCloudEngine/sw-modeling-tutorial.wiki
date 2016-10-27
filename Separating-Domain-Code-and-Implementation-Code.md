@@ -112,3 +112,18 @@ public VehiclesTab startMyQoute() throws org.orm.PersistentException {
     return vehiclesTab;
 }
 ```
+
+### [Note] Spring settings and versions
+In order to place your codes under the effect of spring AOP container, your applicationContext.xml must be like this:
+```
+    <context:component-scan base-package="com.abc" />
+    <context:component-scan base-package="framework" />
+	<context:annotation-config />
+	<aop:aspectj-autoproxy />
+
+```
+Also, your Spring and AspectJ versions should be like or above this:
+```
+Spring :  4.1.4.RELEASE
+AspectJ:  1.7.2
+```
