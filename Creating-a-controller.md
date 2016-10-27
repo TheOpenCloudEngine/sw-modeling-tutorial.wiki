@@ -68,4 +68,47 @@ http://localhost:8090/auto-insurance/runner.html?classname=com.abc.insurance.con
 	}
 ```
 
+## Customize User Interfaces
+
+Adding ejs files for each model classes
+### /com/abc/insurance/Customer.ejs
+```
+<li> name: <%=fields.firstName.here()%>
+```
+
+### /com/abc/insurance/controllers/NameAndAddressTab.ejs
+```
+
+<ul class="nav nav-tabs">
+  <li role="presentation" class="active"><a href="#">Name & Address</a></li>
+  <li role="presentation"><a href="#">Vehicles</a></li>
+  <li role="presentation"><a href="#">Your Rates</a></li>
+</ul>
+
+Provide Policyholder Name & Address
+
+<%=fields.model.here()%>
+
+<%=methods.startMyQuote.here()%>
+```
+
+### Adding Bootstrap Styles in runner.html
+```
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		
+		<title>Metaworks3 Tester</title>
+
+        <!-- Add here -->
+
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css" integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous">
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+		
+```
+
+
+
 
