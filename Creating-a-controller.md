@@ -115,4 +115,145 @@ Provide Policyholder Name & Address
 Result
 ![](https://scontent.xx.fbcdn.net/v/t1.0-9/14611017_10208238987837997_477739020606359878_n.jpg?oh=ff26fe1a58318df8dd101cfbebbb84ac&oe=58A81330)
 
+## Adding Vehicles Tab and YourRates Tab
 
+Firstly draw all the control class diagram
+![](https://scontent.xx.fbcdn.net/t31.0-8/14882388_10208239768497513_8612074003473416722_o.jpg)
+
+Open generated VehiclesTab.java and add logic:
+
+```
+package com.abc.insurance.controllers;
+
+import com.abc.insurance.*;
+import org.metaworks.annotation.Hidden;
+import org.metaworks.annotation.ServiceMethod;
+import org.orm.PersistentException;
+import org.orm.PersistentTransaction;
+
+import java.util.HashSet;
+
+public class VehiclesTab {
+
+ 
+    Vehicle model;
+        public Vehicle getModel() {
+            return model;
+        }   
+        public void setModel(Vehicle model) {
+            this.model = model;
+        }
+
+    Customer customer;
+    @Hidden
+        public Customer getCustomer() {
+            return customer;
+        }
+        public void setCustomer(Customer customer) {
+            this.customer = customer;
+        }
+
+    public VehiclesTab() {}
+
+    public VehiclesTab(Customer customer) {
+        setCustomer(customer);
+		setModel(new Vehicle());
+        getModel().setOwner(customer);
+	}
+
+	@ServiceMethod(callByContent=true)
+	public NameAndAddressTab back() {
+
+        NameAndAddressTab nameAndAddressTab = new NameAndAddressTab();
+        nameAndAddressTab.setModel(getCustomer());
+
+		return nameAndAddressTab;
+	}
+
+    @ServiceMethod(callByContent=true)
+	public YourRateTab next() throws Exception {
+
+        PersistentTransaction t = com.abc.insurance.AutoinsurancePersistentManager.instance().getSession().beginTransaction();
+        try {
+
+            //getCustomer().setVehicles(new HashSet());
+            //getCustomer().getVehicles().add(getModel());
+
+            AutoinsurancePersistentManager.instance().getSession().save(getModel());
+            t.commit();
+
+            return new YourRateTab(getCustomer());
+
+        }
+        catch (Exception e) {
+            t.rollback();
+
+            throw e;
+        }
+	}
+
+}
+```
+and write YourRateTab.java so that it can calculate the rate at the customer's age grade:
+
+```
+package com.abc.insurance.controllers;
+
+import com.abc.insurance.*;
+import org.metaworks.annotation.ServiceMethod;
+
+public class YourRateTab {
+
+    Customer customer;
+        public Customer getCustomer() {
+            return customer;
+        }
+
+        public void setCustomer(Customer customer) {
+            this.customer = customer;
+        }
+
+
+    private double rate;
+
+        public double getRate() {
+            return this.rate;
+        }
+
+        /**
+         *
+         * @param rate
+         */
+        public void setRate(double rate) {
+            this.rate = rate;
+        }
+
+	/**
+	 *
+	 * @param customer
+	 */
+	public YourRateTab(Customer customer) throws Exception {
+		setCustomer(customer);
+        
+        if(getCustomer().getAge() > 30){
+            setRate(100);
+        }else if(getCustomer().getAge() > 19){
+            setRate(200);
+        }else{
+            throw new Exception("Under 19 cannot subscribe this service.");
+        }
+	}
+
+	@ServiceMethod
+	public VehiclesTab back() {
+        return new VehiclesTab(getCustomer());
+	}
+
+}
+```
+
+Result:
+
+![](https://scontent.xx.fbcdn.net/v/t1.0-9/14595671_10208239776657717_385406502487666909_n.jpg?oh=adad9ada315615fb08afadd58cfe22c6&oe=58A4B7A3)
+![](https://scontent.xx.fbcdn.net/v/t1.0-9/14705687_10208239776617716_1689595717469883245_n.jpg?oh=29fdd55457c08d6aa3e28d8778c84152&oe=5891D482)
+![](https://scontent.xx.fbcdn.net/v/t1.0-9/14702318_10208239776697718_4851778361206471729_n.jpg?oh=5e6424fadef5d922647d350766d867aa&oe=588E71EA)
