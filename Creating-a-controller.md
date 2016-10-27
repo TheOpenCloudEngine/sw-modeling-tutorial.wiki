@@ -1,5 +1,6 @@
-## Drawing a class diagram for controllers and models
+## Draw a class diagram for controllers and models
 
+![](https://scontent.xx.fbcdn.net/v/t1.0-9/14523293_10208238828114004_2925621411227841167_n.jpg?oh=08b8edb7ae3c692a57a158745906ce1e&oe=589BA53A)
 
 ## My first simple controller
 ```
