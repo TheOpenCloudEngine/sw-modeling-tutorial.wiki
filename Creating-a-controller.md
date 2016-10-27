@@ -68,6 +68,9 @@ http://localhost:8090/auto-insurance/runner.html?classname=com.abc.insurance.con
 	}
 ```
 
+you can check the data by querying in mysql workbench:
+![](https://scontent.xx.fbcdn.net/t31.0-8/14753315_10208239014558665_5351497046923996308_o.jpg)
+
 ## Customize User Interfaces
 
 Adding ejs files for each model classes
