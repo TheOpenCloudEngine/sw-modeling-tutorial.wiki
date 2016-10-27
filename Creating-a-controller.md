@@ -34,6 +34,14 @@ public class NameAndAddressTab {
 }
 ```
 
-go to http://localhost:8090/auto-insurance/runner.html?classname=com.abc.insurance.controllers.NameAndAddressTab to see the result.
+rebuild the project and rerun the tomcat
+```
+\swm\auto-insurance>mvn tomcat7:run-war
+```
+go to 
+```
+http://localhost:8090/auto-insurance/runner.html?classname=com.abc.insurance.controllers.NameAndAddressTab
+```
+ to see the result.
 
 ![](https://scontent.xx.fbcdn.net/v/t1.0-9/14725659_10208238859114779_8808034101778936564_n.jpg?oh=9e48ce9ce339bad505852f08a329f01e&oe=58A87851)
