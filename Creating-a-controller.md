@@ -45,3 +45,27 @@ http://localhost:8090/auto-insurance/runner.html?classname=com.abc.insurance.con
  to see the result.
 
 ![](https://scontent.xx.fbcdn.net/v/t1.0-9/14725659_10208238859114779_8808034101778936564_n.jpg?oh=9e48ce9ce339bad505852f08a329f01e&oe=58A87851)
+
+## Storing in database
+```
+	@ServiceMethod(callByContent=true)
+	public void startMyQuote() throws Exception {
+
+        //
+        System.out.println("hello "  + getModel().getFirstName());
+
+        PersistentTransaction t = com.abc.insurance.AutoinsurancePersistentManager.instance().getSession().beginTransaction();
+        try {
+            AutoinsurancePersistentManager.instance().getSession().save(getModel());
+
+            t.commit();
+        }
+        catch (Exception e) {
+            t.rollback();
+
+            throw e;
+        }
+	}
+```
+
+
